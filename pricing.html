@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bảng Giá | Nawa Soft – Minh Bạch, Linh Hoạt, Không Chi Phí Ẩn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *{font-family:'Inter',sans-serif}
+    body{background:#050510;color:#e2e8f0;overflow-x:hidden}
+    .gradient-text{background:linear-gradient(135deg,#6c47ff 0%,#00d4ff 50%,#ff6b6b 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .gradient-text-blue{background:linear-gradient(135deg,#6c47ff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    nav{background:rgba(5,5,16,.92);backdrop-filter:blur(24px)}
+    .btn-primary{background:linear-gradient(135deg,#6c47ff,#00d4ff);transition:all .3s}
+    .btn-primary:hover{box-shadow:0 0 35px rgba(108,71,255,.6);transform:translateY(-2px)}
+    .btn-outline{border:1px solid rgba(108,71,255,.4);transition:all .3s}
+    .btn-outline:hover{background:rgba(108,71,255,.12);border-color:#6c47ff}
+    .glass{background:rgba(18,18,42,.85);border:1px solid rgba(108,71,255,.18);backdrop-filter:blur(20px)}
+    .hero-bg{background:radial-gradient(ellipse 80% 60% at 50% -5%,rgba(108,71,255,.35) 0%,transparent 65%),#050510}
+    .grid-bg{background-image:linear-gradient(rgba(108,71,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(108,71,255,.04) 1px,transparent 1px);background-size:60px 60px}
+    .badge-ai{background:linear-gradient(135deg,#6c47ff22,#00d4ff22);border:1px solid rgba(0,212,255,.4);color:#00d4ff}
+    .section-label{background:linear-gradient(135deg,#6c47ff22,#00d4ff22);border:1px solid rgba(108,71,255,.3);color:#a78bfa}
+
+    /* Pricing cards */
+    .plan-card{background:rgba(12,12,28,.95);border:1px solid rgba(255,255,255,.08);border-radius:20px;transition:all .3s}
+    .plan-card:hover{border-color:rgba(108,71,255,.4);transform:translateY(-6px);box-shadow:0 25px 60px rgba(108,71,255,.15)}
+    .plan-popular{background:rgba(15,12,38,.95);border:1px solid rgba(108,71,255,.55);border-radius:20px;transform:scale(1.04);box-shadow:0 0 60px rgba(108,71,255,.2)}
+    .plan-popular:hover{transform:scale(1.04) translateY(-5px);box-shadow:0 30px 70px rgba(108,71,255,.28)}
+    .plan-enterprise{background:linear-gradient(135deg,rgba(18,18,42,.95),rgba(10,10,28,.95));border:1px solid rgba(255,159,67,.3);border-radius:20px;transition:all .3s}
+    .plan-enterprise:hover{border-color:rgba(255,159,67,.6);transform:translateY(-6px)}
+
+    /* Table */
+    .compare-table th{background:rgba(108,71,255,.08);font-weight:600;font-size:0.75rem}
+    .compare-table td{font-size:0.8rem;border-bottom:1px solid rgba(255,255,255,.04)}
+    .compare-table tr:hover td{background:rgba(108,71,255,.04)}
+    .check-yes{color:#22c55e}
+    .check-no{color:#374151}
+    .check-partial{color:#f59e0b}
+
+    /* Testimonials */
+    .testi-mini{background:rgba(15,15,35,.9);border:1px solid rgba(108,71,255,.15);transition:all .3s}
+    .testi-mini:hover{border-color:rgba(108,71,255,.4)}
+    .press-pill{background:rgba(18,18,42,.7);border:1px solid rgba(255,255,255,.08);transition:all .3s}
+    .press-pill:hover{border-color:rgba(108,71,255,.35);background:rgba(18,18,42,.95)}
+
+    /* FAQ */
+    .faq-item{border-bottom:1px solid rgba(255,255,255,.06)}
+
+    /* Glow */
+    @keyframes glow{0%,100%{box-shadow:0 0 20px rgba(108,71,255,.3)}50%{box-shadow:0 0 40px rgba(108,71,255,.7)}}
+    .glow{animation:glow 3s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+    .pulse{animation:pulse 2s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .float{animation:float 5s ease-in-out infinite}
+
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#050510}
+    ::-webkit-scrollbar-thumb{background:#6c47ff;border-radius:3px}
+    @media(max-width:768px){.plan-popular{transform:scale(1)}.plan-popular:hover{transform:translateY(-5px)}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-400 flex items-center justify-center"><span class="text-white font-black text-sm">N</span></div>
+        <span class="text-white font-bold text-lg">Nawa<span class="gradient-text-blue">Soft</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm text-slate-400">
+        <a href="index.html" class="hover:text-white transition">Trang chủ</a>
+        <a href="products.html" class="hover:text-white transition">Sản phẩm</a>
+        <a href="pricing.html" class="text-white font-medium">Bảng giá</a>
+        <a href="#" class="hover:text-white transition">Blog</a>
+        <a href="contact.html" class="hover:text-white transition">Liên hệ</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#" class="hidden md:block text-sm text-slate-400 hover:text-white transition">Đăng nhập</a>
+        <a href="#" class="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-lg">Dùng thử miễn phí</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-bg grid-bg pt-28 pb-14 relative overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[250px] bg-violet-600/15 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <div class="inline-flex items-center gap-2 badge-ai rounded-full px-4 py-1.5 text-xs font-medium mb-5">
+      <i class="fas fa-tag"></i>Bảng giá minh bạch – Không phí ẩn
+    </div>
+    <h1 class="text-4xl md:text-6xl font-black text-white mb-4 leading-tight">
+      Đầu tư thông minh,<br/><span class="gradient-text">tăng trưởng bền vững</span>
+    </h1>
+    <p class="text-lg text-slate-400 max-w-xl mx-auto mb-6">Chọn gói phù hợp với quy mô doanh nghiệp. Tất cả gói có <strong class="text-white">14 ngày dùng thử miễn phí</strong> và hoàn tiền 100% trong 7 ngày.</p>
+
+    <!-- ROI indicator -->
+    <div class="inline-flex items-center gap-4 glass rounded-2xl px-6 py-3 text-sm mb-8">
+      <span class="text-slate-400">Trung bình khách hàng nhận lại</span>
+      <span class="text-2xl font-black text-green-400">5.8x</span>
+      <span class="text-slate-400">ROI trong tháng đầu tiên</span>
+    </div>
+
+    <!-- Billing toggle -->
+    <div>
+      <div class="inline-flex items-center gap-1 bg-white/5 rounded-full p-1 border border-white/8">
+        <button id="btn-monthly" onclick="setBilling('monthly')" class="text-sm px-6 py-2.5 rounded-full bg-white text-slate-900 font-semibold transition">Hàng tháng</button>
+        <button id="btn-yearly" onclick="setBilling('yearly')" class="text-sm px-6 py-2.5 rounded-full text-slate-400 font-medium transition flex items-center gap-2">
+          Hàng năm <span class="bg-green-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">-30%</span>
+        </button>
+      </div>
+      <p class="text-slate-500 text-xs mt-2" id="yearly-note" style="display:none">Tiết kiệm tối đa <span class="text-green-400 font-semibold">21.5 triệu đồng/năm</span> so với thanh toán tháng</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING CARDS -->
+<section class="py-12 max-w-7xl mx-auto px-4">
+  <div class="grid md:grid-cols-4 gap-5 items-start">
+
+    <!-- Free -->
+    <div class="plan-card p-6">
+      <div class="mb-5">
+        <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">Miễn phí</div>
+        <div class="text-4xl font-black text-white mb-1">0đ</div>
+        <div class="text-slate-500 text-xs">Mãi mãi · Không cần thẻ</div>
+      </div>
+      <a href="#" class="btn-outline block text-center text-slate-300 text-sm font-medium py-2.5 rounded-xl mb-5">Bắt đầu miễn phí</a>
+      <div class="text-xs text-slate-500 font-semibold uppercase tracking-wide mb-3">Bao gồm</div>
+      <ul class="space-y-2.5 text-sm">
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>2 tài khoản mạng xã hội</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>1 thành viên</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>30 bài lên lịch/tháng</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>AI viết content 10 lần</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>Dashboard cơ bản</li>
+        <li class="flex items-center gap-2 text-slate-500"><i class="fas fa-times check-no w-3.5"></i>Automation workflow</li>
+        <li class="flex items-center gap-2 text-slate-500"><i class="fas fa-times check-no w-3.5"></i>Hộp thư hợp nhất</li>
+        <li class="flex items-center gap-2 text-slate-500"><i class="fas fa-times check-no w-3.5"></i>Phân tích nâng cao</li>
+        <li class="flex items-center gap-2 text-slate-500"><i class="fas fa-times check-no w-3.5"></i>Xuất báo cáo</li>
+      </ul>
+    </div>
+
+    <!-- Starter -->
+    <div class="plan-card p-6">
+      <div class="mb-5">
+        <div class="text-violet-400 text-xs font-semibold uppercase tracking-wider mb-2">Starter</div>
+        <div class="flex items-end gap-1.5">
+          <div class="text-4xl font-black text-white price-val" data-m="990.000" data-y="693.000">990.000</div>
+          <div class="text-slate-400 pb-1.5 text-sm">đ/tháng</div>
+        </div>
+        <div class="text-slate-500 text-xs mt-1">5 tài khoản · 3 thành viên</div>
+      </div>
+      <a href="#" class="btn-outline block text-center text-violet-300 border-violet-500/40 text-sm font-medium py-2.5 rounded-xl mb-5">Dùng thử 14 ngày</a>
+      <div class="text-xs text-slate-500 font-semibold uppercase tracking-wide mb-3">Tất cả Free +</div>
+      <ul class="space-y-2.5 text-sm">
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>5 tài khoản mạng xã hội</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>3 thành viên</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>200 bài lên lịch/tháng</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>AI content 50 lần/tháng</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>Hộp thư hợp nhất</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>2GB lưu trữ media</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>Báo cáo tuần</li>
+        <li class="flex items-center gap-2 text-slate-500"><i class="fas fa-times check-no w-3.5"></i>Automation workflow</li>
+        <li class="flex items-center gap-2 text-slate-500"><i class="fas fa-times check-no w-3.5"></i>White-label</li>
+      </ul>
+    </div>
+
+    <!-- Business (Popular) -->
+    <div class="plan-popular p-6 relative">
+      <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+        <span class="bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">⚡ Phổ biến nhất</span>
+      </div>
+      <div class="mb-5">
+        <div class="text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-2">Business</div>
+        <div class="flex items-end gap-1.5">
+          <div class="text-4xl font-black text-white price-val" data-m="2.490.000" data-y="1.743.000">2.490.000</div>
+          <div class="text-slate-300 pb-1.5 text-sm">đ/tháng</div>
+        </div>
+        <div class="text-slate-400 text-xs mt-1">20 tài khoản · 15 thành viên · 30GB</div>
+      </div>
+      <a href="#" class="btn-primary glow block text-center text-white text-sm font-bold py-3 rounded-xl mb-5">Dùng thử 14 ngày miễn phí</a>
+      <div class="text-xs text-slate-400 font-semibold uppercase tracking-wide mb-3">Tất cả Starter +</div>
+      <ul class="space-y-2.5 text-sm">
+        <li class="flex items-center gap-2 text-slate-200"><i class="fas fa-check check-yes w-3.5"></i>20 tài khoản mạng xã hội</li>
+        <li class="flex items-center gap-2 text-slate-200"><i class="fas fa-check check-yes w-3.5"></i>15 thành viên + phân quyền</li>
+        <li class="flex items-center gap-2 text-slate-200"><i class="fas fa-check check-yes w-3.5"></i>Lên lịch không giới hạn</li>
+        <li class="flex items-center gap-2 text-slate-200"><i class="fas fa-check check-yes w-3.5"></i>AI content không giới hạn</li>
+        <li class="flex items-center gap-2 text-slate-200"><i class="fas fa-check check-yes w-3.5"></i>Automation workflow</li>
+        <li class="flex items-center gap-2 text-slate-200"><i class="fas fa-check check-yes w-3.5"></i>30GB lưu trữ media</li>
+        <li class="flex items-center gap-2 text-slate-200"><i class="fas fa-check check-yes w-3.5"></i>Dashboard AI nâng cao</li>
+        <li class="flex items-center gap-2 text-slate-200"><i class="fas fa-check check-yes w-3.5"></i>Xuất báo cáo PDF/Excel</li>
+        <li class="flex items-center gap-2 text-slate-500"><i class="fas fa-times check-no w-3.5"></i>White-label báo cáo</li>
+      </ul>
+      <!-- Savings badge -->
+      <div class="mt-5 bg-violet-500/10 border border-violet-500/20 rounded-xl p-3 text-center">
+        <span class="text-violet-300 text-xs">Được chọn bởi <strong class="text-white">68%</strong> khách hàng của chúng tôi</span>
+      </div>
+    </div>
+
+    <!-- Agency -->
+    <div class="plan-enterprise p-6">
+      <div class="mb-5">
+        <div class="text-orange-400 text-xs font-semibold uppercase tracking-wider mb-2">Agency / Enterprise</div>
+        <div class="flex items-end gap-1.5">
+          <div class="text-4xl font-black text-white price-val" data-m="5.990.000" data-y="4.193.000">5.990.000</div>
+          <div class="text-slate-400 pb-1.5 text-sm">đ/tháng</div>
+        </div>
+        <div class="text-slate-500 text-xs mt-1">Không giới hạn · Đội nhóm lớn · 200GB</div>
+      </div>
+      <a href="contact.html" class="block text-center text-sm font-semibold py-2.5 rounded-xl mb-5 border border-orange-500/50 text-orange-300 hover:bg-orange-500/10 transition">Liên hệ tư vấn ngay</a>
+      <div class="text-xs text-slate-500 font-semibold uppercase tracking-wide mb-3">Tất cả Business +</div>
+      <ul class="space-y-2.5 text-sm">
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>Tài khoản không giới hạn</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>Thành viên không giới hạn</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>White-label toàn bộ UI</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>API access đầy đủ</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>200GB lưu trữ</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>Dedicated support 24/7</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>Onboarding 1-1 chuyên gia</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>SLA 99.99% uptime</li>
+        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check check-yes w-3.5"></i>Custom integration theo yêu cầu</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Guarantees -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+    <div class="glass rounded-xl p-4 text-center">
+      <div class="text-2xl mb-1.5">💰</div>
+      <div class="text-white font-semibold text-sm mb-0.5">Hoàn tiền 100%</div>
+      <div class="text-slate-500 text-xs">trong 7 ngày đầu</div>
+    </div>
+    <div class="glass rounded-xl p-4 text-center">
+      <div class="text-2xl mb-1.5">🔄</div>
+      <div class="text-white font-semibold text-sm mb-0.5">Cập nhật miễn phí</div>
+      <div class="text-slate-500 text-xs">trọn đời vĩnh viễn</div>
+    </div>
+    <div class="glass rounded-xl p-4 text-center">
+      <div class="text-2xl mb-1.5">🎓</div>
+      <div class="text-white font-semibold text-sm mb-0.5">Hỗ trợ 1-1</div>
+      <div class="text-slate-500 text-xs">đến khi thành thạo</div>
+    </div>
+    <div class="glass rounded-xl p-4 text-center">
+      <div class="text-2xl mb-1.5">🔒</div>
+      <div class="text-white font-semibold text-sm mb-0.5">Bảo mật ISO 27001</div>
+      <div class="text-slate-500 text-xs">dữ liệu được mã hóa</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADDON PRODUCTS -->
+<section class="py-10 max-w-7xl mx-auto px-4">
+  <div class="glass rounded-2xl p-6 md:p-8">
+    <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+      <div>
+        <h3 class="text-white font-bold text-xl mb-1">Thêm sản phẩm vào gói của bạn</h3>
+        <p class="text-slate-500 text-sm">Mua thêm từng công cụ AI riêng lẻ với giá ưu đãi khi đã có gói</p>
+      </div>
+      <span class="badge-ai text-xs font-medium px-3 py-1.5 rounded-full">Giảm thêm 20% cho khách đã có gói</span>
+    </div>
+    <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="bg-white/3 border border-white/7 rounded-xl p-4 hover:border-violet-500/40 transition group">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#00d4ff,#0ea5e9)"><i class="fas fa-users text-white text-sm"></i></div>
+          <div class="text-white font-semibold text-sm">Nawa CRM</div>
+        </div>
+        <div class="text-lg font-bold text-white mb-1">2.200.000<span class="text-slate-500 text-xs font-normal">/năm</span></div>
+        <div class="text-slate-500 text-xs">Bình thường: 2.800.000đ</div>
+      </div>
+      <div class="bg-white/3 border border-white/7 rounded-xl p-4 hover:border-violet-500/40 transition group">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#ff6b6b,#ee5a24)"><i class="fas fa-pen-nib text-white text-sm"></i></div>
+          <div class="text-white font-semibold text-sm">Nawa Content AI</div>
+        </div>
+        <div class="text-lg font-bold text-white mb-1">1.590.000<span class="text-slate-500 text-xs font-normal">/năm</span></div>
+        <div class="text-slate-500 text-xs">Bình thường: 1.990.000đ</div>
+      </div>
+      <div class="bg-white/3 border border-white/7 rounded-xl p-4 hover:border-violet-500/40 transition group">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#f39c12,#e67e22)"><i class="fas fa-bullhorn text-white text-sm"></i></div>
+          <div class="text-white font-semibold text-sm">Nawa Ads</div>
+        </div>
+        <div class="text-lg font-bold text-white mb-1">2.560.000<span class="text-slate-500 text-xs font-normal">/năm</span></div>
+        <div class="text-slate-500 text-xs">Bình thường: 3.200.000đ</div>
+      </div>
+      <div class="bg-white/3 border border-white/7 rounded-xl p-4 hover:border-violet-500/40 transition group">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#27ae60,#2ecc71)"><i class="fas fa-magnifying-glass-chart text-white text-sm"></i></div>
+          <div class="text-white font-semibold text-sm">Nawa SEO</div>
+        </div>
+        <div class="text-lg font-bold text-white mb-1">1.440.000<span class="text-slate-500 text-xs font-normal">/năm</span></div>
+        <div class="text-slate-500 text-xs">Bình thường: 1.800.000đ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section class="py-16 max-w-5xl mx-auto px-4">
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 section-label rounded-full px-4 py-1.5 text-xs font-medium mb-4"><i class="fas fa-calculator"></i>Máy tính ROI</div>
+    <h2 class="text-3xl font-black text-white mb-2">Bạn sẽ thu lại <span class="gradient-text">bao nhiêu?</span></h2>
+    <p class="text-slate-400 text-sm">Nhập thông tin doanh nghiệp để xem lợi nhuận kỳ vọng</p>
+  </div>
+  <div class="glass rounded-2xl p-6 md:p-8">
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Inputs -->
+      <div class="space-y-5">
+        <div>
+          <label class="text-slate-400 text-sm mb-1.5 block">Doanh thu hiện tại (triệu/tháng)</label>
+          <input id="rev-input" type="range" min="10" max="500" value="80" class="w-full accent-violet-500" oninput="calcROI()"/>
+          <div class="flex justify-between text-xs text-slate-500 mt-1"><span>10M</span><span id="rev-display" class="text-white font-semibold">80M</span><span>500M</span></div>
+        </div>
+        <div>
+          <label class="text-slate-400 text-sm mb-1.5 block">Chi phí marketing/tháng (triệu)</label>
+          <input id="mkt-input" type="range" min="1" max="100" value="20" class="w-full accent-violet-500" oninput="calcROI()"/>
+          <div class="flex justify-between text-xs text-slate-500 mt-1"><span>1M</span><span id="mkt-display" class="text-white font-semibold">20M</span><span>100M</span></div>
+        </div>
+        <div>
+          <label class="text-slate-400 text-sm mb-1.5 block">Số nhân viên marketing</label>
+          <input id="staff-input" type="range" min="1" max="20" value="3" class="w-full accent-violet-500" oninput="calcROI()"/>
+          <div class="flex justify-between text-xs text-slate-500 mt-1"><span>1</span><span id="staff-display" class="text-white font-semibold">3 người</span><span>20</span></div>
+        </div>
+      </div>
+      <!-- Results -->
+      <div class="space-y-4">
+        <div class="bg-green-500/10 border border-green-500/25 rounded-xl p-4 text-center">
+          <div class="text-xs text-slate-400 mb-1">Doanh thu tăng thêm dự kiến</div>
+          <div class="text-3xl font-black text-green-400" id="roi-revenue">+34.4M</div>
+          <div class="text-xs text-slate-500 mt-0.5">mỗi tháng (trung bình +43%)</div>
+        </div>
+        <div class="bg-violet-500/10 border border-violet-500/25 rounded-xl p-4 text-center">
+          <div class="text-xs text-slate-400 mb-1">Tiết kiệm chi phí vận hành</div>
+          <div class="text-3xl font-black text-violet-400" id="roi-save">-8.6M</div>
+          <div class="text-xs text-slate-500 mt-0.5">mỗi tháng (giảm 43% công việc thủ công)</div>
+        </div>
+        <div class="bg-cyan-500/10 border border-cyan-500/25 rounded-xl p-4 text-center">
+          <div class="text-xs text-slate-400 mb-1">ROI ước tính tháng đầu tiên</div>
+          <div class="text-3xl font-black text-cyan-400" id="roi-ratio">17.6x</div>
+          <div class="text-xs text-slate-500 mt-0.5">so với chi phí gói Business</div>
+        </div>
+        <canvas id="roiChart" height="80"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE COMPARISON TABLE -->
+<section class="py-10 max-w-6xl mx-auto px-4">
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 section-label rounded-full px-4 py-1.5 text-xs font-medium mb-4"><i class="fas fa-table"></i>So sánh tính năng</div>
+    <h2 class="text-3xl font-black text-white mb-2">Chi tiết từng <span class="gradient-text">tính năng</span></h2>
+  </div>
+  <div class="glass rounded-2xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full compare-table">
+        <thead>
+          <tr class="border-b border-white/8">
+            <th class="text-left px-5 py-4 text-slate-400 font-semibold text-xs w-2/5">Tính năng</th>
+            <th class="px-4 py-4 text-slate-400 text-xs text-center">Free</th>
+            <th class="px-4 py-4 text-violet-400 text-xs text-center">Starter</th>
+            <th class="px-4 py-4 text-cyan-400 text-xs text-center font-bold">Business ⭐</th>
+            <th class="px-4 py-4 text-orange-400 text-xs text-center">Agency</th>
+          </tr>
+        </thead>
+        <tbody class="text-slate-300">
+          <!-- Social -->
+          <tr><td colspan="5" class="px-5 py-2 bg-violet-500/5 text-violet-400 text-xs font-semibold uppercase tracking-wide">Mạng xã hội</td></tr>
+          <tr><td class="px-5 py-3">Tài khoản mạng xã hội</td><td class="px-4 py-3 text-center text-xs">2</td><td class="px-4 py-3 text-center text-xs">5</td><td class="px-4 py-3 text-center text-xs font-semibold text-white">20</td><td class="px-4 py-3 text-center text-xs font-semibold text-orange-300">∞</td></tr>
+          <tr><td class="px-5 py-3">Bài lên lịch/tháng</td><td class="px-4 py-3 text-center text-xs">30</td><td class="px-4 py-3 text-center text-xs">200</td><td class="px-4 py-3 text-center text-xs font-semibold text-white">∞</td><td class="px-4 py-3 text-center text-xs font-semibold text-orange-300">∞</td></tr>
+          <tr><td class="px-5 py-3">Hộp thư hợp nhất</td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td></tr>
+          <tr><td class="px-5 py-3">Automation workflow</td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td></tr>
+          <!-- AI -->
+          <tr><td colspan="5" class="px-5 py-2 bg-cyan-500/5 text-cyan-400 text-xs font-semibold uppercase tracking-wide">AI & Nội dung</td></tr>
+          <tr><td class="px-5 py-3">AI viết content</td><td class="px-4 py-3 text-center text-xs">10 lần</td><td class="px-4 py-3 text-center text-xs">50 lần</td><td class="px-4 py-3 text-center text-xs font-semibold text-white">∞</td><td class="px-4 py-3 text-center text-xs font-semibold text-orange-300">∞</td></tr>
+          <tr><td class="px-5 py-3">AI tạo hình ảnh</td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center text-xs text-yellow-400">10/tháng</td><td class="px-4 py-3 text-center text-xs font-semibold text-white">100/tháng</td><td class="px-4 py-3 text-center text-xs font-semibold text-orange-300">∞</td></tr>
+          <tr><td class="px-5 py-3">AI đề xuất thời gian đăng</td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td></tr>
+          <!-- Analytics -->
+          <tr><td colspan="5" class="px-5 py-2 bg-pink-500/5 text-pink-400 text-xs font-semibold uppercase tracking-wide">Phân tích & Báo cáo</td></tr>
+          <tr><td class="px-5 py-3">Dashboard realtime</td><td class="px-4 py-3 text-center text-xs text-slate-500">Cơ bản</td><td class="px-4 py-3 text-center text-xs">Nâng cao</td><td class="px-4 py-3 text-center text-xs font-semibold text-white">AI 360°</td><td class="px-4 py-3 text-center text-xs font-semibold text-orange-300">Custom</td></tr>
+          <tr><td class="px-5 py-3">Xuất báo cáo PDF/Excel</td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td></tr>
+          <tr><td class="px-5 py-3">White-label báo cáo</td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td></tr>
+          <!-- Team -->
+          <tr><td colspan="5" class="px-5 py-2 bg-orange-500/5 text-orange-400 text-xs font-semibold uppercase tracking-wide">Team & Hỗ trợ</td></tr>
+          <tr><td class="px-5 py-3">Thành viên</td><td class="px-4 py-3 text-center text-xs">1</td><td class="px-4 py-3 text-center text-xs">3</td><td class="px-4 py-3 text-center text-xs font-semibold text-white">15</td><td class="px-4 py-3 text-center text-xs font-semibold text-orange-300">∞</td></tr>
+          <tr><td class="px-5 py-3">Phân quyền team</td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td></tr>
+          <tr><td class="px-5 py-3">API Access</td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td></tr>
+          <tr><td class="px-5 py-3">Dedicated support 24/7</td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-times check-no"></i></td><td class="px-4 py-3 text-center"><i class="fas fa-check check-yes"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-16 max-w-7xl mx-auto px-4">
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 section-label rounded-full px-4 py-1.5 text-xs font-medium mb-4"><i class="fas fa-star"></i>Khách hàng nói về bảng giá</div>
+    <h2 class="text-2xl md:text-3xl font-black text-white mb-2">"Đầu tư xứng đáng nhất từ <span class="gradient-text">trước đến nay</span>"</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-5">
+    <div class="testi-mini rounded-2xl p-5">
+      <div class="flex gap-0.5 text-yellow-400 text-sm mb-3">★★★★★</div>
+      <p class="text-slate-300 text-sm leading-relaxed mb-4">"Gói Business <strong class="text-white">2.5 triệu/tháng</strong> mà giúp tôi tiết kiệm được 3 nhân viên marketing. Tính ra lãi ngay từ tháng đầu. ROI của tôi là 7x."</p>
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center text-white text-xs font-bold">HT</div>
+        <div><div class="text-white font-medium text-sm">Hoàng Thịnh</div><div class="text-slate-500 text-xs">CEO – TechBloom Vietnam · Gói Business</div></div>
+      </div>
+    </div>
+    <div class="testi-mini rounded-2xl p-5">
+      <div class="flex gap-0.5 text-yellow-400 text-sm mb-3">★★★★★</div>
+      <p class="text-slate-300 text-sm leading-relaxed mb-4">"Gói Agency đắt hơn nhưng <strong class="text-white">white-label</strong> giúp chúng tôi bán lại cho 30 khách hàng với giá cao hơn nhiều. Hiện tại ROI đạt <strong class="text-white">12x mỗi tháng</strong>."</p>
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white text-xs font-bold">PH</div>
+        <div><div class="text-white font-medium text-sm">Phúc Hưng</div><div class="text-slate-500 text-xs">Founder – DigitalWave Agency · Gói Agency</div></div>
+      </div>
+    </div>
+    <div class="testi-mini rounded-2xl p-5">
+      <div class="flex gap-0.5 text-yellow-400 text-sm mb-3">★★★★★</div>
+      <p class="text-slate-300 text-sm leading-relaxed mb-4">"Tôi bắt đầu từ gói Starter, <strong class="text-white">sau 2 tháng đã nâng lên Business</strong> vì thấy hiệu quả quá rõ. Đội hỗ trợ migrate dữ liệu siêu nhanh và nhiệt tình."</p>
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center text-white text-xs font-bold">BT</div>
+        <div><div class="text-white font-medium text-sm">Bảo Trân</div><div class="text-slate-500 text-xs">Founder – NatureSkin · Từ Starter → Business</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS MENTIONS -->
+<section class="py-10 max-w-5xl mx-auto px-4">
+  <p class="text-center text-slate-500 text-xs uppercase tracking-widest font-medium mb-6">Được truyền thông công nhận</p>
+  <div class="flex flex-wrap justify-center gap-3">
+    <div class="press-pill rounded-full px-5 py-2.5 flex items-center gap-2.5 text-sm text-slate-400">
+      <i class="fas fa-newspaper text-red-400"></i>VnExpress – "Top phần mềm marketing 2025"
+    </div>
+    <div class="press-pill rounded-full px-5 py-2.5 flex items-center gap-2.5 text-sm text-slate-400">
+      <i class="fas fa-award text-yellow-400"></i>ICT Awards 2024 – Giải Vàng
+    </div>
+    <div class="press-pill rounded-full px-5 py-2.5 flex items-center gap-2.5 text-sm text-slate-400">
+      <i class="fas fa-rocket text-purple-400"></i>TechInAsia – "50 Startup đáng chú ý"
+    </div>
+    <div class="press-pill rounded-full px-5 py-2.5 flex items-center gap-2.5 text-sm text-slate-400">
+      <i class="fas fa-chart-line text-green-400"></i>CafeBiz – "Top 10 phần mềm marketing"
+    </div>
+    <div class="press-pill rounded-full px-5 py-2.5 flex items-center gap-2.5 text-sm text-slate-400">
+      <i class="fas fa-tv text-cyan-400"></i>VTV4 – Phóng sự "Khởi nghiệp số"
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-16 max-w-3xl mx-auto px-4">
+  <div class="text-center mb-10">
+    <h2 class="text-3xl font-black text-white mb-2">Câu hỏi về <span class="gradient-text">bảng giá</span></h2>
+  </div>
+  <div class="space-y-0">
+    <div class="faq-item">
+      <button class="faq-btn w-full flex items-center justify-between py-4" onclick="toggleFaq(this)">
+        <span class="text-white font-medium text-left text-sm">14 ngày dùng thử có đầy đủ tính năng không?</span>
+        <i class="fas fa-chevron-down text-slate-400 text-xs flex-shrink-0 ml-3 transition-transform"></i>
+      </button>
+      <div class="faq-body pb-4 hidden"><p class="text-slate-400 text-sm leading-relaxed">Có, bạn được truy cập toàn bộ tính năng của gói Business trong 14 ngày — không giới hạn. Chúng tôi không yêu cầu thẻ tín dụng khi đăng ký dùng thử.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn w-full flex items-center justify-between py-4" onclick="toggleFaq(this)">
+        <span class="text-white font-medium text-left text-sm">Hoàn tiền 7 ngày có điều kiện gì không?</span>
+        <i class="fas fa-chevron-down text-slate-400 text-xs flex-shrink-0 ml-3 transition-transform"></i>
+      </button>
+      <div class="faq-body pb-4 hidden"><p class="text-slate-400 text-sm leading-relaxed">Hoàn tiền 100% vô điều kiện trong 7 ngày kể từ ngày thanh toán. Không cần giải thích lý do. Tiền được hoàn lại trong 3-5 ngày làm việc qua cùng phương thức thanh toán.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn w-full flex items-center justify-between py-4" onclick="toggleFaq(this)">
+        <span class="text-white font-medium text-left text-sm">Có thể nâng/hạ gói bất kỳ lúc nào không?</span>
+        <i class="fas fa-chevron-down text-slate-400 text-xs flex-shrink-0 ml-3 transition-transform"></i>
+      </button>
+      <div class="faq-body pb-4 hidden"><p class="text-slate-400 text-sm leading-relaxed">Có, nâng gói có hiệu lực ngay lập tức và bạn chỉ trả phần chênh lệch theo ngày còn lại. Hạ gói có hiệu lực từ chu kỳ tiếp theo, phần tiền thừa cộng vào số dư tài khoản.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn w-full flex items-center justify-between py-4" onclick="toggleFaq(this)">
+        <span class="text-white font-medium text-left text-sm">Có hóa đơn VAT không?</span>
+        <i class="fas fa-chevron-down text-slate-400 text-xs flex-shrink-0 ml-3 transition-transform"></i>
+      </button>
+      <div class="faq-body pb-4 hidden"><p class="text-slate-400 text-sm leading-relaxed">Có, chúng tôi xuất hóa đơn điện tử VAT 10% theo quy định. Hóa đơn được gửi tự động qua email sau mỗi lần thanh toán thành công.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn w-full flex items-center justify-between py-4" onclick="toggleFaq(this)">
+        <span class="text-white font-medium text-left text-sm">Chấp nhận những hình thức thanh toán nào?</span>
+        <i class="fas fa-chevron-down text-slate-400 text-xs flex-shrink-0 ml-3 transition-transform"></i>
+      </button>
+      <div class="faq-body pb-4 hidden"><p class="text-slate-400 text-sm leading-relaxed">Chúng tôi chấp nhận chuyển khoản ngân hàng, thẻ Visa/Mastercard, ví MoMo, ZaloPay và VNPay. Gói Agency còn có thể thanh toán theo hóa đơn hàng quý.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-violet-900/15 to-transparent pointer-events-none"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-violet-600/12 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="max-w-3xl mx-auto px-4 text-center relative">
+    <h2 class="text-4xl font-black text-white mb-4">Còn chần chừ gì? <span class="gradient-text">Bắt đầu ngay!</span></h2>
+    <p class="text-slate-400 mb-8">Không rủi ro — 14 ngày miễn phí + hoàn tiền 7 ngày nếu không hài lòng</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center mb-5">
+      <a href="#" class="btn-primary glow text-white font-bold px-10 py-4 rounded-xl text-lg flex items-center justify-center gap-2"><i class="fas fa-rocket"></i>Bắt đầu miễn phí</a>
+      <a href="contact.html" class="btn-outline text-slate-300 font-medium px-8 py-4 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-headset"></i>Tư vấn 1-1 miễn phí</a>
+    </div>
+    <p class="text-slate-600 text-sm">Gọi ngay: <a href="tel:0847755599" class="text-violet-400 hover:underline">0847 755 599</a> · <a href="mailto:info@2dd.asia" class="text-violet-400 hover:underline">info@2dd.asia</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/5 bg-[#030308]">
+  <div class="max-w-7xl mx-auto px-4 py-10">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-5 mb-8">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-400 flex items-center justify-center"><span class="text-white font-black text-sm">N</span></div>
+        <span class="text-white font-bold text-lg">Nawa<span class="gradient-text-blue">Soft</span></span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-500">
+        <a href="index.html" class="hover:text-violet-400 transition">Trang chủ</a>
+        <a href="products.html" class="hover:text-violet-400 transition">Sản phẩm</a>
+        <a href="pricing.html" class="text-violet-400">Bảng giá</a>
+        <a href="contact.html" class="hover:text-violet-400 transition">Liên hệ</a>
+        <a href="tel:0847755599" class="hover:text-violet-400 transition">0847 755 599</a>
+        <a href="mailto:info@2dd.asia" class="hover:text-violet-400 transition">info@2dd.asia</a>
+      </div>
+    </div>
+    <div class="border-t border-white/5 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+      <p>© 2025 Công Ty Cổ Phần 2D Digital – Nawa Soft. 431 Tô Hiến Thành, P. Diên Hồng, Q.10, TP.HCM</p>
+      <div class="flex gap-4"><a href="#" class="hover:text-slate-400">Bảo mật</a><a href="#" class="hover:text-slate-400">Điều khoản</a><a href="#" class="hover:text-slate-400">Hoàn tiền</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  Chart.defaults.color='#64748b';Chart.defaults.borderColor='rgba(255,255,255,0.05)';Chart.defaults.font.family='Inter';Chart.defaults.font.size=10;
+
+  // Billing toggle
+  let billing='monthly';
+  function setBilling(type){
+    billing=type;
+    const bm=document.getElementById('btn-monthly'),by=document.getElementById('btn-yearly'),yn=document.getElementById('yearly-note');
+    if(type==='monthly'){bm.className='text-sm px-6 py-2.5 rounded-full bg-white text-slate-900 font-semibold transition';by.className='text-sm px-6 py-2.5 rounded-full text-slate-400 font-medium transition flex items-center gap-2';yn.style.display='none';}
+    else{by.className='text-sm px-6 py-2.5 rounded-full bg-white text-slate-900 font-semibold transition flex items-center gap-2';bm.className='text-sm px-6 py-2.5 rounded-full text-slate-400 font-medium transition';yn.style.display='block';}
+    document.querySelectorAll('.price-val').forEach(el=>{el.textContent=type==='monthly'?el.dataset.m:el.dataset.y;});
+  }
+
+  // ROI Chart
+  const roiCtx=document.getElementById('roiChart');
+  const roiChart=new Chart(roiCtx,{type:'bar',data:{labels:['Tháng 1','Tháng 2','Tháng 3','Tháng 6'],datasets:[{label:'Doanh thu thêm (M)',data:[34,52,78,148],backgroundColor:['rgba(108,71,255,.6)','rgba(108,71,255,.7)','rgba(0,212,255,.7)','rgba(0,212,255,.9)'],borderRadius:6,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{display:false}}}});
+
+  function calcROI(){
+    const rev=parseInt(document.getElementById('rev-input').value);
+    const mkt=parseInt(document.getElementById('mkt-input').value);
+    const staff=parseInt(document.getElementById('staff-input').value);
+    document.getElementById('rev-display').textContent=rev+'M';
+    document.getElementById('mkt-display').textContent=mkt+'M';
+    document.getElementById('staff-display').textContent=staff+' người';
+    const addRev=(rev*0.43).toFixed(1);
+    const saveMkt=(mkt*0.43).toFixed(1);
+    const roiRatio=((parseFloat(addRev)+parseFloat(saveMkt))/2.49).toFixed(1);
+    document.getElementById('roi-revenue').textContent='+'+addRev+'M';
+    document.getElementById('roi-save').textContent='-'+saveMkt+'M';
+    document.getElementById('roi-ratio').textContent=roiRatio+'x';
+    roiChart.data.datasets[0].data=[parseFloat(addRev),parseFloat(addRev)*1.5,parseFloat(addRev)*2.2,parseFloat(addRev)*4.3];
+    roiChart.update();
+  }
+
+  // FAQ
+  function toggleFaq(btn){const b=btn.nextElementSibling,i=btn.querySelector('i');b.classList.toggle('hidden');i.style.transform=b.classList.contains('hidden')?'':'rotate(180deg)';}
+
+  // Scroll reveal
+  const obs=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting){el.target.style.opacity='1';el.target.style.transform='translateY(0)'}}),{threshold:.08});
+  document.querySelectorAll('.plan-card,.plan-popular,.plan-enterprise,.testi-mini,.press-pill').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .5s ease,transform .5s ease';obs.observe(el)});
+</script>
+</body>
+</html>
